@@ -1,0 +1,36 @@
+---
+// Interior page banner — the live Webflow site's .page-header markup (title over
+// the template cover photo with an overlay), styled by styles/site.css.
+// Variants seen on the live site: the title's class (most pages use
+// "display-1 banner-title"; doctor/staff pages a bare h1), an optional tagline
+// (Appointment Request), the mobile wave decoration (category pages), and
+// extra content under the title via the default slot (blog post metadata).
+import { Image } from "astro:assets";
+import cover from "../assets/site/template-main-cover-image.jpg";
+import heroDeco from "../assets/site/hero-deco.svg";
+
+export interface Props {
+  title: string;
+  titleClass?: string;
+  tagline?: string;
+  taglineClass?: string;
+  deco?: boolean;
+  // Heading tag for the title. Blog posts whose body carries its own <h1> pass "h2" so the page keeps one H1.
+  titleTag?: "h1" | "h2";
+}
+const { title, titleClass = "display-1 banner-title", tagline, taglineClass, deco = false, titleTag = "h1" } = Astro.props;
+const TitleTag = titleTag;
+---
+
+<div class="page-header">
+  <div class="container w-container">
+    <div class="page-header-content">
+      <TitleTag class={titleClass || undefined}>{title}</TitleTag>
+      {tagline && <div class:list={["page-tagline", taglineClass]}>{tagline}</div>}
+      <slot />
+    </div>
+  </div>
+  <div class="page-header-overlay"></div>
+  <Image src={cover} alt="" widths={[800, 1280, 1920]} sizes="100vw" class="page-header-background-image" loading="eager" />
+  {deco && <Image src={heroDeco} alt="" width={300} height={56} class="hero-deco-mobile" />}
+</div>

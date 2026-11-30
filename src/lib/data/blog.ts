@@ -12,6 +12,11 @@ const showScheduled = import.meta.env.SHOW_SCHEDULED === "1" || process.env.SHOW
 // docs/BLOG-POST-CONTRACT.md); a fork that calls it "Resources" renames
 // src/pages/blog/ AND changes this one constant — every link follows it.
 export const BLOG_BASE = "/blog";
+// Posts per listing page — the Webflow Blog list showed 2 per page.
+export const POSTS_PER_PAGE = 2;
+// The Webflow Blog and Blog Category lists have a 10-item limit (5 pages of 2); older posts keep their
+// own pages (and sitemap entries) but aren't listed. Undefined = list every post.
+export const BLOG_LIST_LIMIT: number | undefined = 10;
 export const postHref = (post: { id: string }) => `${BLOG_BASE}/${post.id}`;
 
 export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {
@@ -20,7 +25,9 @@ export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {
 
 export async function getAllPosts() {
   const posts = await getCollection("blog", (post) => showScheduled || isPublished(post));
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  // Newest first, by Webflow's createdOn when the post has one (the Webflow list order), else pubDate.
+  const key = (p: CollectionEntry<"blog">) => (p.data.createdOn ?? p.data.pubDate).valueOf();
+  return posts.sort((a, b) => key(b) - key(a));
 }
 export async function getPostBySlug(slug: string) {
   const post = await getEntry("blog", slug);
@@ -45,4 +52,9 @@ export async function unlinkScheduledArticles(html: string) {
   const base = BLOG_BASE.replace(/[/.]/g, "\\$&");
   const link = new RegExp(`<a href="${base}/([a-z0-9-]+)/?"[^>]*>([\\s\\S]*?)</a>`, "g");
   return html.replace(link, (match, slug, text) => (live.has(slug) ? match : text));
+}
+
+/** The posts the Blog page lists (Webflow's list limit applied). */
+export async function getListedPosts() {
+  return (await getAllPosts()).slice(0, BLOG_LIST_LIMIT);
 }

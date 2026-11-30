@@ -1,0 +1,45 @@
+---
+// Sandy Paws Animal Hospital — third-party embeds from the Webflow site's custom code
+// (Site settings → footer code), loaded on every page as on the live site:
+//   - the Cherry payment-plan floating estimator (bottom-right, 10px up), set in Poppins.
+// The live code loads a Google Fonts sheet with ten families for the widget; only Poppins is
+// used by it, so only Poppins is loaded here.
+---
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap" />
+<script is:inline>
+  (function (w, d, s, o, f, js, fjs) {
+    w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments); };
+    (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
+    js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
+  })(window, document, "script", "_hw", "https://files.withcherry.com/widgets/widget.js");
+  _hw("init", {
+    debug: false,
+    variables: {
+      slug: "sandy-paws-animal-hospital-fl",
+      name: "Sandy Paws Animal Hospital",
+      images: [36],
+      customLogo: "",
+      defaultPurchaseAmount: 750,
+      customImage: "",
+      imageCategory: "veterinary",
+      language: "en",
+    },
+    styles: {
+      primaryColor: "#790303",
+      secondaryColor: "#a7c8cd10",
+      fontFamily: "Poppins",
+      headerFontFamily: "Poppins",
+      floatingEstimator: {
+        position: "bottom-right",
+        offset: { x: "0px", y: "10px" },
+        zIndex: 9999,
+        ctaFontFamily: "Poppins",
+        bodyFontFamily: "Poppins",
+        ctaColor: "#790303",
+        ctaTextColor: "#FFFFFF",
+      },
+    },
+  }, ["floatingEstimator"]);
+</script>
+<div id="floatingEstimator"></div>

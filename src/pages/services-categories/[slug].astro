@@ -1,21 +1,12 @@
 ---
-// CMS-powered: services filtered to one category. Grounded in the real V2
-// export's detail_services-categories.html — same .services-grid of
-// .service-link-block as services.html, just pre-filtered — so this
-// reuses ServiceGrid/ServiceCard rather than inventing new markup, matching
-// the real export's structure 1:1. Empty-state message mirrors the
-// export's w-dyn-empty "No items found." fallback.
-//
-// ServicesSidebar mounted 2026-09-17 (direct instruction: every
-// services-related page always carries it), pre-opened to this page's own
-// category.
+// Service category page — the live Webflow "Services Categories" template: the
+// category's services, sorted by name, as .service-link-block cards (the live
+// cards use h1 headings; kept so the page renders the same). Styled by styles/site.css.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import ServiceGrid from "../../components/ServiceGrid.astro";
-import ServicesSidebar from "../../components/ServicesSidebar.astro";
-import { getAllServiceCategories, getServiceCategoryBySlug } from "../../lib/data/serviceCategories";
-import { getServicesByCategory } from "../../lib/data/services";
-import bannerGeneric from "../../assets/banner-generic.png";
+import PageHeader from "../../components/PageHeader.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import { getAllServiceCategories } from "../../lib/data/serviceCategories";
+import { getServicesByCategorySorted } from "../../lib/data/services";
 
 export async function getStaticPaths() {
   const categories = await getAllServiceCategories();
@@ -23,25 +14,20 @@ export async function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const services = await getServicesByCategory(category.id);
+const services = (await getServicesByCategorySorted(category.id)).sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
 
-<BaseLayout title={category.data.name} description={`${category.data.name} services`}>
-  <PageHeaderBanner heading={category.data.name} image={bannerGeneric} />
-  <div class="services-layout">
-    <div class="page-section">
-      {services.length > 0 ? (
-        <ServiceGrid services={services} />
-      ) : (
-        <p class="page-section__empty">No items found.</p>
-      )}
+<BaseLayout title="Sandy Paws Animal Hospital" titleTemplate="full" description={`${category.data.name} services at Sandy Paws Animal Hospital in Orange Park, FL.`}>
+  <PageHeader title={category.data.name} deco />
+  <div class="general-section">
+    <div class="container w-container">
+      <div class="services-grid">
+        {services.map((s) => (
+          <div>
+            <ServiceCard href={`/services/${s.id}`} label={s.data.name} icon={s.data.serviceIcon} headingTag="h2" />
+          </div>
+        ))}
+      </div>
     </div>
-    <ServicesSidebar activeCategoryId={category.id} />
   </div>
 </BaseLayout>
-
-<style>
-  .services-layout { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); display: flex; gap: var(--space-xl); align-items: flex-start; flex-wrap: wrap; }
-  .page-section { flex: 1 1 30rem; }
-  .page-section__empty { color: var(--text-muted); text-align: center; }
-</style>

@@ -1,16 +1,12 @@
 ---
-// CMS-powered service detail. contentBlocks render as simple alternating
-// image/text blocks (generic — contentBlocks has no per-block heading, so
-// this doesn't reuse FeatureSplit, which expects one); a block with
-// style: "cta" renders as the closing booking block. Schema follows
-// Skeleton-Build-Spec.md §9: Service node always, FAQPage only when
-// faqs.length > 0, manualSchema merged in (append-only, never replacing).
+// Service page — the live Webflow "Services" template (styled by styles/site.css):
+// banner with the service's header photo, "We are here to help" and a Contact Us button, then
+// up to four content blocks as full-width rows that alternate photo-left / photo-right
+// (Webflow hides a row whose block is empty). The Webflow page's per-item schema embed is
+// replaced by the skeleton's JSON-LD (Service + FAQPage).
+// Schema (Service + FAQPage) and tel:/scheduled-post handling are the skeleton's.
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import FaqAccordion from "../../components/FaqAccordion.astro";
-import CtaBand from "../../components/CtaBand.astro";
-import ServicesSidebar from "../../components/ServicesSidebar.astro";
 import { getAllServices } from "../../lib/data/services";
 import { getServiceCategoryBySlug } from "../../lib/data/serviceCategories";
 import { getSiteInfo } from "../../lib/data/site";
@@ -25,17 +21,24 @@ export async function getStaticPaths() {
 
 const { service } = Astro.props;
 const site = await getSiteInfo();
-const heading = service.data.customName || service.data.name;
+const heading = service.data.name;
 
-// Rich text: tel: links dial the tracking number, and links to scheduled
-// (unpublished) blog posts render as plain text until the post is live.
 const clean = async (html: string) => withTrackingPhone(await unlinkScheduledArticles(html), site);
 const blocks = await Promise.all(service.data.contentBlocks.map(async (b) => ({ ...b, body: await clean(b.body) })));
+// A service body with its own <h1> (Webflow copy) steps the banner title down to an h2: one H1 per page.
+const BannerTag = blocks.some((b) => /<h1[\s>]/.test(b.body ?? "")) ? "h2" : "h1";
 const faqs = await Promise.all(service.data.faqs.map(async (f) => ({ ...f, answer: await clean(f.answer) })));
 
-const categories = await Promise.all(
-  service.data.serviceCategory.map((ref) => getServiceCategoryBySlug(ref.id))
-);
+const categoryIds = service.data.serviceCategory.map((ref) => ref.id);
+// w-node ids of the four rows: [image, content] for each, as on the live template.
+const ROW_NODES = [
+  ["w-node-_8ff68652-8737-2f36-8d6e-bfc710687723-4fb4ee99", "w-node-_190c7680-0ba0-cf8a-5c0e-448d64bd7108-4fb4ee99"],
+  ["w-node-_22a43722-3c45-a073-3989-d54ebece8c83-4fb4ee99", "w-node-_22a43722-3c45-a073-3989-d54ebece8c85-4fb4ee99"],
+  ["w-node-cadc2123-cd45-cb7f-95f8-841f65f671de-4fb4ee99", "w-node-cadc2123-cd45-cb7f-95f8-841f65f671e0-4fb4ee99"],
+  ["w-node-_51833d8b-bd22-731f-c5ee-22d4fb00253a-4fb4ee99", "w-node-_51833d8b-bd22-731f-c5ee-22d4fb002538-4fb4ee99"],
+];
+
+const categories = await Promise.all(categoryIds.map((id) => getServiceCategoryBySlug(id)));
 const areas = (site.serviceAreaOfCoverage || "").split(",").map((s) => s.trim()).filter(Boolean);
 
 const graph: Record<string, any>[] = [
@@ -51,7 +54,6 @@ const graph: Record<string, any>[] = [
     areaServed: areas.length ? areas.map((name) => ({ "@type": "City", name })) : undefined,
   },
 ];
-
 if (faqs.length > 0) {
   graph.push({
     "@type": "FAQPage",
@@ -63,81 +65,55 @@ if (faqs.length > 0) {
     })),
   });
 }
-
-if (service.data.manualSchema) {
-  try {
-    const parsed = JSON.parse(service.data.manualSchema);
-    graph.push(...(Array.isArray(parsed) ? parsed : [parsed]));
-  } catch {
-    // Malformed manualSchema shouldn't break the build — see §9 (escape hatch, append-only).
-  }
-}
 ---
 
 <BaseLayout
   title={service.data.metaTitle || heading}
+  titleTemplate={service.data.metaTitle ? "full" : "page"}
   description={service.data.metaDescription}
   ogImage={service.data.pageHeaderImage}
-  ogImageAlt={`${heading} at ${site.practiceName}`}
+  ogImageAlt={heading}
   schemaGraph={graph}
   webPage={{ mainEntity: { "@id": "#service" } }}
   breadcrumb={heading}
 >
-  <PageHeaderBanner heading={heading} image={service.data.pageHeaderImage} />
-
-  <div class="services-layout">
-    <div class="service-detail">
-      {categories.length > 0 && (
-        <p class="service-detail__categories">
-          {categories.filter(Boolean).map((c) => c!.data.name).join(" · ")}
-        </p>
-      )}
-
-      {service.data.featured && service.data.featuredHeading && (
-        <div class="service-detail__featured">
-          <h2>{service.data.featuredHeading}</h2>
-          {service.data.featuredText && <p>{service.data.featuredText}</p>}
+  <div class="page-header">
+    <div class="container w-container">
+      <div class="page-header-content">
+        <div class="page-pre-heading">We are here to help</div>
+        <BannerTag class="display-1 services">{heading}</BannerTag>
+        <div class="cta-wrapper cta-wrapper-flex cta-wrapper-large">
+          <a href="/general-information-request" class="button w-inline-block"><div class="text-button">Contact Us</div></a>
         </div>
-      )}
-
-      {blocks.map((block, i) =>
-        block.style === "cta" ? (
-          <div class="service-cta">
-            <div class="service-cta__body services-content-rt" set:html={block.body} />
-            {site.bookingUrl && <a class="service-cta__button" href={site.bookingUrl}>{site.bookingLabel || "Book Now"}</a>}
-          </div>
-        ) : (
-          <div class:list={["service-content-block", i % 2 === 1 && "service-content-block--reverse"]}>
-            {block.image && (
-              <div class="service-content-block__media">
-                <Image src={block.image} alt="" class="service-content-block__image" />
-              </div>
-            )}
-            <div class="service-content-block__body services-content-rt" set:html={block.body} />
-          </div>
-        )
-      )}
-
-      {faqs.length > 0 && <FaqAccordion faqs={faqs} heading={`${heading}: Frequently Asked Questions`} />}
+      </div>
     </div>
-
-    <ServicesSidebar activeCategoryId={categories[0]?.id} activeServiceId={service.id} />
+    <div class="page-header-overlay"></div>
+    {service.data.pageHeaderImage && (
+      <Image src={service.data.pageHeaderImage} alt="" widths={[800, 1280, 1920]} sizes="100vw" class="page-header-background-image" loading="eager" />
+    )}
+    <div class="page-header-fade-out-block"></div>
   </div>
 
-  <CtaBand heading={`Ready to book ${heading}?`} />
+  <div class="general-section no-margin services-content">
+    <div class="container full-container no-padding w-container">
+      {blocks.slice(0, 4).map((b, i) => {
+        const [imageNode, contentNode] = ROW_NODES[i];
+        const image = (
+          <div id={imageNode} class="services-image">
+            {b.image ? <Image src={b.image} alt="" class="image-6" /> : <img alt="" src="" class="image-6 w-dyn-bind-empty" />}
+          </div>
+        );
+        const content = (
+          <div id={contentNode} class="services-content-block">
+            <div class="services-content-rt services-container w-richtext" set:html={b.body} />
+          </div>
+        );
+        return i % 2 === 0 ? (
+          <div class="w-layout-grid services-template-grid flex-container">{image}{content}</div>
+        ) : (
+          <div class="w-layout-grid services-template-grid flex-container inverse">{content}{image}</div>
+        );
+      })}
+    </div>
+  </div>
 </BaseLayout>
-
-<style>
-  .services-layout { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); display: flex; gap: var(--space-xl); align-items: flex-start; flex-wrap: wrap; }
-  .service-detail { flex: 1 1 30rem; display: flex; flex-direction: column; gap: var(--space-xl); }
-  .service-detail__categories { text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--font-size-sm); color: var(--main); }
-  .service-detail__featured { background: var(--solid-bg); border-radius: var(--radius-md); padding: var(--space-lg); }
-  .service-content-block { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; }
-  .service-content-block--reverse { flex-direction: row-reverse; }
-  .service-content-block__media { flex: 1 1 18rem; }
-  .service-content-block__image { width: 100%; height: auto; border-radius: var(--radius-md); }
-  .service-content-block__body { flex: 2 1 24rem; }
-  .service-cta { background: var(--solid-bg); border-radius: var(--radius-md); padding: var(--space-lg); }
-  .service-cta__button { display: inline-block; margin-block-start: var(--space-md); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-sm); background: var(--cta); color: var(--on-cta); text-decoration: none; font-weight: 600; }
-  .service-cta__button:hover { background: var(--cta-hover); }
-</style>

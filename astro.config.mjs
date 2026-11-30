@@ -58,9 +58,21 @@ const singleSitemap = {
   },
 };
 
+// public/_redirects is the redirect list for Cloudflare (real 301s): the Webflow 301 export plus
+// Webflow's stray utility/CMS template pages. Hosts that ignore that file get the same rules as
+// Astro meta-refresh pages; `/x` and `/x/` are one page here.
+/** @type {Record<string, string>} */
+const FILE_REDIRECTS = {};
+for (const line of fs.readFileSync('public/_redirects', 'utf8').split('\n')) {
+  const [from, to] = line.trim().split(/\s+/);
+  if (!from || from.startsWith('#') || !to) continue;
+  FILE_REDIRECTS[from.replace(/(.)\/$/, '$1')] = to;
+}
+
 export default defineConfig({
   site: siteUrl,
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],
+  redirects: FILE_REDIRECTS,
 });

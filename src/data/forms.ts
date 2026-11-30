@@ -47,5 +47,16 @@
 // placeholder instead — safe to fill these in one at a time during client
 // intake, never blocks a build.
 export const gravityFormEmbeds: Record<string, string> = {
-  // contact: `<iframe src="https://example.com/embed/contact-form/" title="Contact form" loading="lazy" style="width:100%;border:0;min-height:32rem;"></iframe>`,
+  // Sandy Paws Animal Hospital: no forms yet — GF forms from the [PRACTICE] templates are created
+  // in the inner-page pass (each key renders GravityFormEmbed's placeholder until then).
+};
+
+// Webflow handled their submissions; here each form POSTs its fields
+// (multipart/form-data) to the URL below — a Make/Zapier webhook, or a
+// Gravity Forms REST proxy (STAGE 2 above). Until a URL is set, submitting
+// shows the form's own "Something went wrong" message.
+export const formEndpoints: Record<string, string | undefined> = {
+  "appointment-request": undefined,
+  "general-information-request": undefined,
+  "reputation-feedback": undefined,
 };

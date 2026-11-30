@@ -1,28 +1,31 @@
 ---
-// ServicesSidebar mounted 2026-09-17 (direct instruction: every
-// services-related page always carries it). No active category here —
-// this page browses everything.
+// Services — the live Webflow page: every service, sorted by name, as
+// .service-link-block cards (styled by styles/site.css).
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../../components/PageHeaderBanner.astro";
-import ServiceGrid from "../../components/ServiceGrid.astro";
-import ServicesSidebar from "../../components/ServicesSidebar.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
 import { getAllServices } from "../../lib/data/services";
-import bannerGeneric from "../../assets/banner-generic.png";
 
-const services = await getAllServices();
+const services = (await getAllServices()).sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
 
-<BaseLayout title="Our Services" description="Explore our full range of veterinary services.">
-  <PageHeaderBanner heading="Veterinary Services" image={bannerGeneric} />
-  <div class="services-layout">
-    <div class="page-section">
-      <ServiceGrid services={services} />
+<BaseLayout
+  title="Our Services I Sandy Paws Animal Hospital"
+  titleTemplate="full"
+  description="Dr. Michelle Sands Is A Highly-rated, experienced, Doctor! Our Staff Treats Your Pet Like One Of Their Own. Call Us Today & Schedule Your Appointment."
+>
+  <PageHeader title="Veterinary Services" />
+  <div class="general-section">
+    <div class="container w-container">
+      <div class="w-dyn-list">
+        <div role="list" class="services-grid w-dyn-items">
+          {services.map((s) => (
+            <div role="listitem" class="w-dyn-item">
+              <ServiceCard href={`/services/${s.id}`} label={s.data.name} icon={s.data.serviceIcon} headingTag="h2" />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
-    <ServicesSidebar />
   </div>
 </BaseLayout>
-
-<style>
-  .services-layout { max-width: var(--container-max); margin-inline: auto; padding: var(--space-xl) var(--space-md); display: flex; gap: var(--space-xl); align-items: flex-start; flex-wrap: wrap; }
-  .page-section { flex: 1 1 30rem; }
-</style>

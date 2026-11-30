@@ -1,26 +1,32 @@
 ---
-// CMS-powered. One-to-one with the real V2 export's .service-link-block:
-// icon + heading + "Learn More", the whole card a link to the detail page.
-// See Skeleton-Build-Spec.md §6.
+// Service card — the live Webflow site's .service-link-block (Services,
+// Cardiology Services and category pages), styled by styles/site.css.
 import { Image } from "astro:assets";
-import type { CollectionEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
 
 export interface Props {
-  service: CollectionEntry<"services">;
+  href: string;
+  label: string;
+  icon?: ImageMetadata;
+  /** Heading tag: the live Services page's card heading level. */
+  headingTag?: "h1" | "h2" | "h3";
+  /** The live card's icon class differs on the Cardiology "Specialty" card. */
+  iconClass?: string;
+  class?: string;
 }
-const { service } = Astro.props;
+const { href, label, icon, headingTag: Heading = "h3", iconClass = "graphic-icon service-link-icon", class: extra } = Astro.props;
 ---
 
-<a class="service-card" href={`/services/${service.id}`}>
-  {service.data.serviceIcon && <Image src={service.data.serviceIcon} alt="" class="service-card__icon" />}
-  <h3 class="service-card__heading">{service.data.customName || service.data.name}</h3>
-  <span class="service-card__cta">Learn More</span>
+<a href={href} class:list={["service-link-block w-inline-block", extra]}>
+  <div class="service-link-icon-wrapper">
+    {icon && <Image src={icon} alt="" class={iconClass} />}
+  </div>
+  <Heading class="service-link-heading">{label}</Heading>
+  <div class="button button-color service-link-button">Learn More</div>
 </a>
 
 <style>
-  .service-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-sm); padding: var(--space-lg); background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-card); text-decoration: none; color: inherit; transition: transform var(--motion-duration-fast) var(--motion-ease); }
-  .service-card:hover { transform: translateY(-2px); }
-  .service-card__icon { width: 3.5rem; height: 3.5rem; object-fit: contain; }
-  .service-card__heading { margin: 0; font-size: var(--font-size-md); }
-  .service-card__cta { display: inline-block; margin-block-start: auto; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-sm); background: var(--main); color: var(--on-main); font-size: var(--font-size-sm); font-weight: 600; }
+  /* The live cards use h1 headings; this keeps the h3 here at the h1's base line height and
+     margins so .service-link-heading renders at the same size. */
+  h3.service-link-heading { line-height: 1; }
 </style>

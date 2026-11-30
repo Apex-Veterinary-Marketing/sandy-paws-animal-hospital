@@ -74,38 +74,56 @@ export interface SiteInfo {
   // use e.g. ["LocalBusiness", "ProfessionalService"]. A mobile business
   // also sets mobileVet + serviceAreaOfCoverage (→ areaServed).
   businessSchemaType?: string | string[];
+  // Google Tag Manager container id (e.g. "GTM-XXXXXXX"). BaseLayout loads it when set.
+  gtmId?: string;
+  // Thin promo bar above the header (Webflow "info side bar"). Omit to hide it.
+  announcement?: { text: string; linkText?: string; href?: string };
+  // Header "Pet portal" button and For Pet Owners menu item (Webflow navbar).
+  petPortalUrl?: string;
+  // "Order Food and Meds" nav item — the practice's online pharmacy.
+  pharmacyUrl?: string;
 }
 
-// Placeholder example data — replace during client intake. Kept non-empty
-// so components/pages have something real to render while the skeleton is
-// being built and reviewed.
+// Sandy Paws Animal Hospital (Orange Park, FL) — from the Webflow CMS Practice Information item
+// (site 6643607c7d9d843659792dbf) and the live header/footer markup, 2026-11-30.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
+  practiceName: "Sandy Paws Animal Hospital",
+  phoneNumber: "(904) 278-0600",
+  callTrackingNumber: "+19046743655",
+  email: "info@sandypawsanimalhospital.com",
+  address: "550 Wells Road, Suite 17,",
+  addressLine2: "Orange Park, FL 32073",
+  addressLocality: "Orange Park",
+  addressRegion: "FL",
+  postalCode: "32073",
+  addressLink: "https://maps.app.goo.gl/spXsJwNsBjwQgEFF7",
+  mobileVet: false,
+  serviceAreaOfCoverage: "Orange Park",
+  businessSchemaType: "VeterinaryCare",
   bookingUrl: "/appointment-request",
   bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
+  businessDescription:
+    "Sandy Paws Animal Hospital provides wellness exams, vaccinations, dental care, surgery, diagnostics, laser therapy and emergency care for pets in Orange Park, FL.",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday"], opens: "07:30", closes: "18:00" },
+    { dayOfWeek: ["Thursday", "Friday"], opens: "07:30", closes: "19:00" },
+  ],
+  hours: "<p>Monday thru Wednesday 7:30AM-6:00PM<br>Thursday and Friday 7:30AM-7:00PM</p>",
+  mapEmbedLink:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3448.8246962606977!2d-81.7082710246494!3d30.185001274853082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e5c700c1e8d22d%3A0x1788d4530be1ec01!2sSandy%20Paws%20Animal%20Hospital!5e0!3m2!1sen!2sdo!4v1726605346833!5m2!1sen!2sdo",
+  googleReviewsLink:
+    "https://www.google.com/search?hl=en-CO&gl=co&q=Sandy+Paws+Animal+Hospital,+550+Wells+Rd+Suite+17,+Orange+Park,+FL+32073,+United+States&ludocid=1695838712851721217&lsig=AB86z5XZfAU_rZZkepCme2v1nTue#lrd=0x88e5c700c1e8d22d:0x1788d4530be1ec01,1,,,,",
+  facebookReviewsLink: "https://www.facebook.com/SandyPawsAnimalHospital/",
+  yelpReviewLink:
+    "https://www.yelp.com/biz/sandy-paws-animal-hospital-orange-park?osq=sandy+paws+animal+hospital&override_cta=Request+a+consultation",
+  googleRating: 4.8, // the floating pill's static fallback on live
+  googleWidgetId: "ChIJLdLowQDH5YgRAezhC1PUiBc",
+  cityState: "Orange Park, FL",
+  url: "https://www.sandypawsanimalhospital.com", // live apex redirects to www
   logoWhite: "/logo-white.svg",
   logoColor: "/logo-color.svg",
+  gtmId: "GTM-M34NMR8L",
+  userwayAccountId: "E6izlREqK3",
+  petPortalUrl: "https://petportal.vet/spah",
+  pharmacyUrl: "https://sandypawsanimalhospital.ourvet.com/pet/",
 };

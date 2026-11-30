@@ -1,0 +1,74 @@
+/*
+ * Sandy Paws Animal Hospital — the Webflow site's custom code (Site settings → head / footer code),
+ * ported as-is so pages render the same. Values that are colors would need tokens;
+ * there are none here.
+ */
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header mobile call button */
+.nav-call-desktop .button {
+  padding: 0.5em 0;
+  font-size: 1.125em;
+}
+.nav-actions-contact-mobile .button {
+  padding: 1em 1em;
+  font-size: 0.9em;
+}
+
+/* Paw-print bullets in rich text */
+.services-content-rt ul,
+.content-rt ul {
+  padding-left: 0.5em;
+  list-style: none;
+}
+.services-content-rt ul li,
+.content-rt ul li {
+  position: relative;
+  padding-left: 2em;
+  list-style: none;
+  vertical-align: top;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+.services-content-rt ul li::before,
+.content-rt ul li::before {
+  content: url("/images/site/bullet-paw.svg");
+  position: absolute;
+  top: -0.375em;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  font-weight: bold;
+  font-size: 2em;
+  width: 0.6em;
+}
+.services-content-rt ul li:nth-child(odd)::before,
+.content-rt ul li:nth-child(odd)::before {
+  content: url("/images/site/bullet-paw-2.svg");
+}
+
+/* UserWay accessibility button: bottom-left beside the reviews pill from 768px up,
+   bottom-right on phones (live footer code, 767px breakpoint) */
+body .uwy.userway_p1 .userway_buttons_wrapper {
+  top: auto !important;
+  right: auto !important;
+  left: 4.5em !important;
+  bottom: 1.25em !important;
+}
+@media only screen and (max-width: 767px) {
+  body .uwy.userway_p1 .userway_buttons_wrapper {
+    top: auto !important;
+    right: -2em !important;
+    left: auto !important;
+    bottom: 18px !important;
+  }
+}
+/* One H1 per page: titles that Webflow rendered as h1 but are h2 here (blog/service banner when the body has its
+   own h1, service-category cards, Meet the Team staff names). The global h2 rule only differs from h1 in
+   line-height, so this keeps them looking exactly as before. */
+.page-header-content h2.display-1,
+h2.service-link-heading,
+h2.staff-name { line-height: 1; }

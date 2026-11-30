@@ -1,99 +1,189 @@
 ---
-// Homepage. Not grounded in a staged real-markup reference (the V2
-// homepage export wasn't part of the files read for this build) — section
-// choice/order is a reasonable generic default (Hero → About Us → featured
-// services → Why Choose Us → testimonials → CTA → location), easy to
-// reorder per client. About Us added 2026-09-08, directly beneath Hero
-// per direct instruction. ReviewsBand no longer lives here — it's mounted
-// site-wide via Footer.astro (also 2026-09-08). Testimonials are
-// CMS-powered (testimonials collection, also 2026-09-08) rather than a
-// hardcoded prop array. See Skeleton-Build-Spec.md §5/§6.
+// /index — converted from the live Webflow page by webflow-migrations/_tools/build_page_full.py;
+// markup, ids and class names are Webflow's (styled by styles/site.css). SEO title and description are the live ones.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Section from "../components/Section.astro";
-import ServiceGrid from "../components/ServiceGrid.astro";
-import FeatureSplit from "../components/FeatureSplit.astro";
-import TestimonialSlider from "../components/TestimonialSlider.astro";
-import CtaBand from "../components/CtaBand.astro";
-import LocationSection from "../components/LocationSection.astro";
-import BeforeYourVisit from "../components/BeforeYourVisit.astro";
-import { getFeaturedServices } from "../lib/data/services";
-import { getSiteInfo } from "../lib/data/site";
-import { getAllTestimonials } from "../lib/data/testimonials";
-import { visitTips } from "../data/visit-tips";
-import bannerGeneric from "../assets/banner-generic.png";
-
-const site = await getSiteInfo();
-const featuredServices = await getFeaturedServices();
-const testimonials = await getAllTestimonials();
+import { Image } from "astro:assets";
+import img_happy_removebg_preview from "../assets/pages/index/happy-removebg-preview.png";
+import img_marissa from "../assets/pages/index/marissa.jpg";
+import img_red from "../assets/pages/index/red.jpg";
+import img_6655e33b7855109d78e24206_2__2_opt from "../assets/pages/index/6655e33b7855109d78e24206_2--2-opt.jpg";
+import img_sandypaws_interactive___8 from "../assets/pages/index/sandypaws_interactive---8.png";
+import img_image_1 from "../assets/pages/index/image-1.jpeg";
+import img_image_2 from "../assets/pages/index/image-2.jpeg";
+import img_image_3 from "../assets/pages/index/image-3.jpg";
+import img_sandypaws_exterior_opt from "../assets/pages/index/sandypaws_exterior-opt.jpg";
+import img_dr__sands2 from "../assets/pages/index/dr.-sands2.jpeg";
+import img_untitled_1_01 from "../assets/pages/index/untitled-1-01.png";
+import img_untitled_3_01 from "../assets/pages/index/untitled-3-01.png";
+import img_untitled_2_01 from "../assets/pages/index/untitled-2-01.png";
+import img_lauren_mobley from "../assets/pages/index/lauren-mobley.png";
+import img_martha_nason from "../assets/pages/index/martha-nason.png";
+import img_ashley_pelech from "../assets/pages/index/ashley-pelech.png";
+import img_sarah_thomas from "../assets/pages/index/sarah-thomas.png";
+import img_bridget_muncy from "../assets/pages/index/bridget-muncy.png";
 ---
 
-<BaseLayout title={`${site.practiceName} | Veterinary Care`} titleTemplate="full" description={`Compassionate veterinary care from ${site.practiceName}.`}>
-  <Hero
-    eyebrow="Welcome to"
-    heading={site.practiceName}
-    subheading="Compassionate, comprehensive care for every stage of your pet's life."
-    ctaText={site.bookingLabel || "Book Now"}
-    ctaHref={site.bookingUrl || "/contact-us"}
-    secondaryCtaText="Our Services"
-    secondaryCtaHref="/services"
-    image={bannerGeneric}
-  />
-
-  <div data-reveal>
-    <FeatureSplit heading="About Us" ctaText="Meet the Team" ctaHref="/meet-the-team">
-      <p>A short introduction to the practice goes here — replace with real client copy about who you are, how long you've served the area, and what pet owners can expect.</p>
-    </FeatureSplit>
-  </div>
-
-  {featuredServices.length > 0 && (
-    <div data-reveal>
-      <Section tone="soft">
-        <h2 class="home-heading">Our Services</h2>
-        <ServiceGrid services={featuredServices} />
-      </Section>
-    </div>
-  )}
-
-  <div data-reveal>
-    <FeatureSplit heading="Why Choose Us" ctaText="Our Services" ctaHref="/services" reverse>
-      <p>A short paragraph about the practice's approach to care goes here — replace with real client copy.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <Section tone="soft">
-      <BeforeYourVisit tips={visitTips} />
-    </Section>
-  </div>
-
-  <div data-reveal>
-    {/* dark tone, added with Section (2026-09-21) — proves the tone system's
-       heading/link contrast fix on a real page; also closes a real gap this
-       block had (every other home section has an intro heading, this
-       didn't). "alt" tone is Section's other dark option, meant for a
-       section with a real background image behind it — nothing on this
-       page needs that yet (see Plan.md item A4), so it isn't demoed here. */}
-    <Section tone="dark">
-      <h2 class="home-heading">What Our Clients Say</h2>
-      <TestimonialSlider
-        testimonials={testimonials.map((t) => ({
-          name: t.data.name,
-          testimonial: t.data.testimonial,
-          image: t.data.image,
-          imageAltText: t.data.imageAltText,
-        }))}
-      />
-    </Section>
-  </div>
-
-  <CtaBand heading="Ready to schedule a visit?" />
-
-  <div data-reveal>
-    <LocationSection />
-  </div>
+<BaseLayout title={"High-Quality Vet Hospital in Orange Park, FL | Sandy Paws Animal Hospital"} titleTemplate="full" description={"Did You Search For \"Vet Near Me\"? We've Got You Covered. Sandy Paws Animal Hospital Has Quality Vet Care In Orange Park."} breadcrumb={false}>
+<div class="hero">
+<div data-poster-url="/videos/hero-poster.jpg" data-video-urls="/videos/hero.mp4,/videos/hero.webm" data-autoplay="true" data-loop="true" data-beta-bgvideo-upgrade="false" class="hero-background w-background-video w-background-video-atom"><video id="85ed921a-35b0-3359-e480-122009b328d9-video" autoplay="" loop="" style="background-image:url(&quot;/videos/hero-poster.jpg&quot;)" muted="" playsinline="" data-object-fit="cover"><source src="/videos/hero.mp4" /><source src="/videos/hero.webm" /></video>
+<div class="container container-hero-home-page w-container">
+<div class="hero-content">
+<div class="hero-tagline-home">WELCOME TO</div>
+<img src="/images/pages/index/logo-white.svg" alt="" class="image" />
+<div class="cta-wrapper cta-wrapper-flex-home">
+<a href="https://admin.snoutplans.com/enroll/sandypaws" target="_blank" class="button w-inline-block">
+<div class="text-button">Wellness Plan</div></a>
+<a href="/appointment-request" class="button whithe-version services-button w-inline-block">
+<div class="text-button">Book Now</div></a></div></div></div></div>
+<div class="modal-wrapper special-offer" role="dialog" aria-modal="true" aria-label="Special Offer - 50% Off First Exam" data-special-offer>
+<div class="modal">
+<Image src={img_happy_removebg_preview} alt="" widths={[500, 800, 1080, img_happy_removebg_preview.width]} sizes="(max-width: 991px) 100vw, 50vw" class="modal-popup-image" />
+<div class="modal-popup-content">
+<h2 class="heading-41">Special Offer - <span class="text-span-2">50% Off</span> First Exam</h2>
+<div class="modal-popup-text">At Sandy Paws, we prioritize creating a welcoming and nurturing environment for all our furry companions. As a new member of our family, we want to express our appreciation by offering you a 50% discount on your first examination.</div>
+<div class="mt-1">
+<a href="/appointment-request" class="button button-inline-block w-button">Save 50% Now</a></div></div>
+<div class="modal-popup-background-deco hide"></div>
+<div class="modal-close" role="button" tabindex="0" aria-label="Close" data-special-offer-close>×</div></div></div></div>
+<div class="general-section no-margin gray-bg">
+<div class="container collage-container w-container">
+<div class="mt-2">
+<div class="gallery-grid">
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997e7-95d997e3" class="office-gallery-lightbox w-inline-block w-lightbox">
+<Image src={img_marissa} alt="" widths={[500, 800, 1080, img_marissa.width]} sizes="(max-width: 991px) 100vw, 50vw" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-ea15dc98-bde8-6357-d244-b216ff89e63c-95d997e3" class="office-gallery-lightbox w-inline-block w-lightbox">
+<Image src={img_red} alt="" widths={[500, 800, 1080, img_red.width]} sizes="(max-width: 991px) 100vw, 50vw" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997e9-95d997e3" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_6655e33b7855109d78e24206_2__2_opt} alt="" widths={[500, 800, 1080, img_6655e33b7855109d78e24206_2__2_opt.width]} sizes="(max-width: 991px) 100vw, 50vw" class="office-gallery-thumbnail gallery home-position-center" /></a>
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997eb-95d997e3" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_sandypaws_interactive___8} alt="" widths={[500, 800, 1080, img_sandypaws_interactive___8.width]} sizes="(max-width: 991px) 100vw, 50vw" class="office-gallery-thumbnail gallery" /></a></div></div>
+<div class="mt-2 hide">
+<div class="gallery-grid">
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997ef-95d997e3" class="office-gallery-lightbox w-inline-block w-lightbox">
+<Image src={img_image_1} alt="" widths={[500, 800, 1080, img_image_1.width]} sizes="(max-width: 767px) 100vw, (max-width: 991px) 95vw, 940px" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997f1-95d997e3" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_image_2} alt="" widths={[500, 800, 1080, img_image_2.width]} sizes="(max-width: 767px) 100vw, (max-width: 991px) 95vw, 940px" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-_5b6cea16-3a59-929d-dd4f-ad4795d997f3-95d997e3" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_image_3} alt="" widths={[500, 800, 1080, img_image_3.width]} sizes="(max-width: 767px) 100vw, (max-width: 991px) 95vw, 940px" class="office-gallery-thumbnail gallery" /></a></div></div></div></div>
+<div class="general-section no-margin new-padding">
+<div class="container practice-information-container w-container">
+<div class="text-center margin-50">
+<h4 class="section-title-top">Your pet&#x27;s health is our priority</h4>
+<h2 class="section-title">EXPERT VETERINARY CARE IN Orange Park</h2>
+<div class="section-line-animation-div">
+<div class="color-line"></div></div></div>
+<div class="content-center">
+<div class="text-block-practice-information align-center">
+<p class="paragraph first-section-home">Sandy Paws Animal Hospital proudly serves Orange Park. We take pride in providing our patients with the best care, doing everything in our hands for the health and safety of your four-legged friends. We work to make sure your pet is the healthiest they can be, and to reciprocate the unconditional love they give to us.</p>
+<a href="https://sandypawsanimalhospital.ourvet.com/pet/" target="_blank" class="button button-inline-block w-inline-block">
+<div>View our Online Pet Medications</div></a></div>
+<div class="image-practice-information">
+<Image src={img_sandypaws_exterior_opt} alt="" widths={[500, 800, 1080, img_sandypaws_exterior_opt.width]} sizes="(max-width: 991px) 100vw, 50vw" class="image-3" /></div></div></div></div>
+<div class="general-section no-margin new-padding light-blue-bg">
+<div class="container doctors-section-home w-container">
+<div class="collection-list-wrapper-2 w-dyn-list">
+<div role="list" class="w-dyn-items">
+<div role="listitem" class="doctors-section-grid w-dyn-item">
+<div id="w-node-_105c439d-cf6d-dfb6-f25f-f083c0b38e2b-59792d9f" class="doctor-image-wrapper doctor-image-home" data-reveal>
+<Image src={img_dr__sands2} alt="Doctor&#x27;s Headshot" widths={[500, 800, 1080, img_dr__sands2.width]} sizes="(max-width: 767px) 100vw, (max-width: 991px) 95vw, 940px" id="w-node-bcc7b420-5e5d-5151-e155-707f4c3ef12b-59792d9f" class="grid-image" /></div>
+<div id="w-node-_90fc006c-d2f2-99d6-614b-9e1bd7b17f24-59792d9f" class="content-grid-wrapper doctors-bio-home" data-reveal>
+<div class="div-block-8">
+<h4 class="section-title-top">Skillful, Compassionate care</h4>
+<h2 class="display-2">Dr. Michelle Sands</h2>
+<div class="content-rt doctor-bio-home w-richtext">
+<p>As the owner of Sandy Paws Animal Hospital, I fulfill my dream of providing compassionate care to animals. Growing up in Oshkosh, Wisconsin, and graduating from the University of Florida with a degree in Veterinary Medicine, I specialize in surgery, critical care, senior health, and dentistry. Outside of work, I enjoy pickleball, hiking, beach trips, and cheering for my son Reece in track events. At home, I have seven pets and a supportive husband, Steve. We stay active in the community through various races. Thank you, Orange Park Community, for supporting our mission.</p></div></div>
+<div class="w-layout-grid grid-8 hide">
+<div>
+<Image src={img_untitled_1_01} alt="" widths={[500, 800, 1080, img_untitled_1_01.width]} sizes="(max-width: 767px) 48vw, (max-width: 991px) 47vw, 462px"  /></div>
+<div>
+<Image src={img_untitled_3_01} alt="" widths={[500, 800, 1080, img_untitled_3_01.width]} sizes="(max-width: 767px) 48vw, (max-width: 991px) 47vw, 462px"  /></div>
+<div>
+<Image src={img_untitled_2_01} alt="" widths={[500, 800, 1080, img_untitled_2_01.width]} sizes="(max-width: 767px) 48vw, (max-width: 991px) 47vw, 462px"  /></div></div>
+<div class="cti-wrapper met-the-doctor-home">
+<div class="inline-block">
+<a href="/meet-the-team" class="button button-color-outline w-inline-block">
+<div>More About  </div>
+<div>Dr. Sands</div></a></div></div></div></div></div></div></div></div>
+<section class="general-section no-margin new-padding">
+<div class="w-layout-blockcontainer container services-section w-container">
+<div class="w-layout-grid services-homepage-grid">
+<div id="w-node-be0c6237-c526-3220-d650-9f5809613c33-59792d9f" class="services-div-block" data-reveal>
+<img src="/images/pages/index/con-service_internal-medicine.svg" alt="" class="graphic-icon homepage" />
+<h3 class="featured-service-heading">Internal Surgery</h3>
+<div class="section-line-animation-services-div">
+<div style="width:20%" class="color-line-services"></div></div>
+<p class="paragraph home-services">We understand that your pet&#x27;s health is of utmost importance, and we&#x27;re here to offer expert surgical care when it&#x27;s needed most.</p>
+<a href="/services/internal-surgery" class="button blue-text w-button">Learn More</a></div>
+<div id="w-node-_99962530-0c95-4bf7-6577-e4e512d53836-59792d9f" class="services-div-block" data-reveal>
+<img src="/images/pages/index/icon-service_pet-examinations.svg" alt="" class="graphic-icon homepage" />
+<h3 class="featured-service-heading">Wellness Exams</h3>
+<div class="section-line-animation-services-div">
+<div style="width:20%" class="color-line-services"></div></div>
+<p class="paragraph home-services">We will review every aspect of your pet’s health from the ears to the tail.</p>
+<a href="/services/pet-examinations-near-me" class="button blue-text w-button">Learn More</a></div>
+<div id="w-node-_1b647c1d-d8aa-4be0-9276-b620848d1e97-59792d9f" class="services-div-block" data-reveal>
+<img src="/images/pages/index/647bb4ce1beab06995645cc1_icon-service_dental-cleaning.svg" alt="" class="graphic-icon homepage" />
+<h3 class="featured-service-heading">Dental Cleaning</h3>
+<div class="section-line-animation-services-div">
+<div style="width:20%" class="color-line-services"></div></div>
+<p class="paragraph home-services">Regular inspection of your pet’s mouth is important to catch dental disease in the early stages.</p>
+<a href="/services/pet-dental-cleanings-near-me" class="button blue-text w-button">Learn More</a></div></div></div></section>
+<div class="filled-section overlay-image">
+<div class="container book-appointment w-container">
+<div class="w-layout-grid grid-9">
+<div id="w-node-_99e18f7c-8906-6acd-c56d-8fb277aa4fd8-77aa4fd5" class="div-block-5">
+<h4 class="section-title-top white">DO YOU NEED A PET CHECK-UP IN Orange Park, FL?</h4></div>
+<div class="div-block-4">
+<a href="/appointment-request" class="button emergency-button w-button">Book Your Appointment Today</a></div></div></div></div>
+<section class="general-section no-margin new-padding light-blue-bg">
+<div class="container testimonial-container w-container">
+<div class="text-center margin-40">
+<h4 class="section-title-top">SUCCESS STORIES</h4>
+<h2 class="section-title">REVIEWS &amp; TESTIMONIALS</h2>
+<div class="section-line-animation-div">
+<div class="color-line"></div></div></div>
+<div data-delay="4000" data-animation="slide" class="slider w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
+<div class="mask w-slider-mask">
+<div class="slide w-slide">
+<div class="testimonial">
+<p class="paragraph">Everyone at the office is so friendly and great with our little kitten. They explain things thoroughly and help you understand how to best care for your pet. They are efficient and caring. The office staff is super nice and welcoming. The office is inviting and always clean. I wouldn&#x27;t want to take our pet anywhere else.</p>
+<Image src={img_lauren_mobley} alt="" widths={[500, 800, 1080, img_lauren_mobley.width]} sizes="(max-width: 991px) 100vw, 50vw" class="google-testimonial-icon" />
+<h5 class="patients-name-testimonial">- Lauren Mobley -</h5></div></div>
+<div class="slide w-slide">
+<div class="testimonial">
+<p class="paragraph testimonial-paragraph">I feel our Freya will always be well taken care of by Dr. Sands and her crew, as they were amazing and caring to not only out sweet Smidget but also his humans. He fought the good fight and they were always there cheering him on and when his time came, they let him leave this world with the dignity that every human or animal deserve.</p>
+<Image src={img_martha_nason} alt="" widths={[500, 800, 1080, img_martha_nason.width]} sizes="(max-width: 991px) 100vw, 50vw" class="google-testimonial-icon" />
+<h5 class="patients-name-testimonial">- Martha Nason -</h5></div></div>
+<div class="slide w-slide">
+<div class="testimonial">
+<p class="paragraph testimonial-paragraph">Great Vet! We have brought our animals to Dr. Sands for the last 7 years! She has gone through all the stages of life with our dogs and I have nothing but praise! We have had 4 animals see her and would not take them anywhere else!  She handles even the toughest of animals (my puppy) with grace!<br /></p>
+<Image src={img_ashley_pelech} alt="" widths={[500, 800, 1080, img_ashley_pelech.width]} sizes="(max-width: 991px) 100vw, 50vw" class="google-testimonial-icon" />
+<h5 class="patients-name-testimonial">- Ashley Pelech -</h5></div></div>
+<div class="slide w-slide">
+<div class="testimonial">
+<p class="paragraph testimonial-paragraph">Seriously cannot thank this place enough. Every single employee here that I have encountered have all been amazing, loved my two cats like their own, and remembered them each time. They have taken every one of my concerns serious and been able to fit them in very fast when things have come up. My two boys aren’t terrified of the vet and I owe these good experiences to them. Highly recommend this vet and their staff. Cowboy and Biscuit Boy are your biggest fans 💗.</p>
+<Image src={img_sarah_thomas} alt="" widths={[500, 800, 1080, img_sarah_thomas.width]} sizes="(max-width: 991px) 100vw, 50vw" class="google-testimonial-icon" />
+<h5 class="patients-name-testimonial">- Sarah Thomas -</h5></div></div>
+<div class="slide w-slide">
+<div class="testimonial">
+<p class="paragraph testimonial-paragraph">We visited Sandy Paws for the first time with a sick kitty. They are now our primary vet. The level of care, patience, and professionalism shown not just to us but to other clients was unparalleled. They also offer a military discount for in-office services!</p>
+<Image src={img_bridget_muncy} alt="" widths={[500, 800, 1080, img_bridget_muncy.width]} sizes="(max-width: 991px) 100vw, 50vw" class="google-testimonial-icon" />
+<h5 class="patients-name-testimonial">- Bridget Muncy -</h5></div></div></div>
+<div class="left-arrow w-slider-arrow-left">
+<div class="iconleft w-icon-slider-left"></div></div>
+<div class="right-arrow w-slider-arrow-right">
+<div class="icon-right w-icon-slider-right"></div></div>
+<div class="slide-nav w-slider-nav w-slider-nav-invert w-round"></div></div></div></section>
+<script>
+  // Webflow "Modal PopUp Homepage" (page finish → display flex) and "Modal Close HP" (click × → none).
+  const offer = document.querySelector<HTMLElement>("[data-special-offer]");
+  const close = offer?.querySelector<HTMLElement>("[data-special-offer-close]");
+  if (offer) {
+    const hide = () => { offer.style.display = "none"; };
+    window.addEventListener("load", () => { offer.style.display = "flex"; });
+    close?.addEventListener("click", hide);
+    close?.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hide(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  }
+</script>
 </BaseLayout>
-
-<style>
-  .home-heading { text-align: center; margin: 0 0 var(--space-lg); }
-</style>

@@ -47,8 +47,14 @@
 // placeholder instead — safe to fill these in one at a time during client
 // intake, never blocks a build.
 export const gravityFormEmbeds: Record<string, string> = {
-  // Sandy Paws Animal Hospital: no forms yet — GF forms from the [PRACTICE] templates are created
-  // in the inner-page pass (each key renders GravityFormEmbed's placeholder until then).
+  // Sandy Paws Animal Hospital — forms 1072-1074 on onboarding.apexveterinarymarketing.com, made from the
+  // [PRACTICE] templates on 2026-11-30 with the live Webflow forms' fields: 1072 Appointment Request (805 →
+  // Name, Phone Type, Phone, Email Address, How heard, Current patient, Reason*, 2× date* + AM/PM),
+  // 1073 General Request (806 minus Phone, message optional), 1074 How'd We Do? (803, message optional).
+  // Notifications go to info@sandypawsanimalhospital.com (CMS practice email, same as existing form 306).
+  "appointment-request": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1072" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
+  "general-information-request": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1073" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
+  "reputation-feedback": `<iframe src="//onboarding.apexveterinarymarketing.com/gfembed/?f=1074" width="100%" height="500" frameBorder="0" class="gfiframe"></iframe>`,
 };
 
 // Webflow handled their submissions; here each form POSTs its fields

@@ -1,0 +1,35 @@
+---
+// /online-forms — converted from the live Webflow page by webflow-migrations/_tools/build_page_full.py;
+// markup, ids and class names are Webflow's (styled by styles/site.css). SEO title and description are the live ones.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import img_template_main_cover_image from "../assets/site/template-main-cover-image.jpg";
+import img_groupshot from "../assets/pages/online-forms/groupshot.jpeg";
+import img_sandypaws_interactive__20 from "../assets/pages/online-forms/sandypaws_interactive--20.jpg";
+import img_sandypaws_interactive__8 from "../assets/pages/online-forms/sandypaws_interactive--8.jpg";
+---
+
+<BaseLayout title={"Our Online Forms | Sandy Paws Animal Hospital"} titleTemplate="full" description={"Searching for a \"vet near me\"?  Sandy Paws Animal Hospital In Orange Park, FL, Strives To Provide You With A Variety Of Forms That Can Simplify Caring For Your Pet."} breadcrumb={"Online forms"}>
+<div class="page-header">
+<div class="container w-container">
+<div class="page-header-content">
+<h1 class="display-1 banner-title">Online forms</h1></div></div>
+<div class="page-header-overlay"></div>
+<Image src={img_template_main_cover_image} alt="" widths={[800, 1280, 1920]} sizes="(max-width: 1919px) 100vw, 1920px" class="page-header-background-image" /></div>
+<div class="general-section">
+<div class="container w-container">
+<h2 class="display-2 text-center">Patient Forms</h2>
+<div class="grid-4 patient-form-grid">
+<div id="w-node-_263eb6cf-e2da-6797-d558-ad0b24804030-2480402b"></div>
+<a href="/new-client-form" class="button button-medium patient-form-button w-button">New Client <span class="patient-form-button-span">Form</span></a>
+<a href="/appointment-request" class="button button-medium patient-form-button w-button">Appointment Request Form</a></div></div></div>
+<div class="general-section no-margin gray-bg">
+<div class="container w-container">
+<div class="gallery-grid">
+<a href="#" id="w-node-ef292339-bdec-8fec-41ff-a2d3f0239240-f023923f" class="office-gallery-lightbox w-inline-block w-lightbox">
+<Image src={img_groupshot} alt="" widths={[500, 800, 1080, img_groupshot.width]} sizes="(max-width: 479px) 100vw, (max-width: 767px) 142.8000030517578px, (max-width: 991px) 20vw, (max-width: 1279px) 21vw, (max-width: 1439px) 263px, 280.5px" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-ef292339-bdec-8fec-41ff-a2d3f0239242-f023923f" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_sandypaws_interactive__20} alt="" widths={[500, 800, 1080, img_sandypaws_interactive__20.width]} sizes="(max-width: 479px) 100vw, (max-width: 767px) 142.8000030517578px, (max-width: 991px) 20vw, (max-width: 1279px) 21vw, (max-width: 1439px) 263px, 280.5px" class="office-gallery-thumbnail gallery" /></a>
+<a href="#" id="w-node-_2f0ce9bc-c039-8b97-b632-c7c4765423b0-f023923f" class="office-gallery-lightbox side-images w-inline-block w-lightbox">
+<Image src={img_sandypaws_interactive__8} alt="" widths={[500, 800, 1080, img_sandypaws_interactive__8.width]} sizes="(max-width: 479px) 100vw, (max-width: 767px) 142.8000030517578px, (max-width: 991px) 20vw, (max-width: 1279px) 21vw, (max-width: 1439px) 263px, 280.5px" class="office-gallery-thumbnail gallery" /></a></div></div></div>
+</BaseLayout>

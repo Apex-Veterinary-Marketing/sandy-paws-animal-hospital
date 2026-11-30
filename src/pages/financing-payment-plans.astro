@@ -1,0 +1,58 @@
+---
+// /financing-payment-plans — converted from the live Webflow page by webflow-migrations/_tools/build_page_full.py;
+// markup, ids and class names are Webflow's (styled by styles/site.css). SEO title and description are the live ones.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import img_template_main_cover_image from "../assets/site/template-main-cover-image.jpg";
+---
+
+<BaseLayout title={"Cherry Payment Plans for Veterinary Care | Sandy Paws Animal Hospital"} titleTemplate="full" description={"Explore flexible payment options with Cherry Payments at Sandy Paws Animal Hospital. Check your plan in minutes, get high approval odds, and make quality pet care more accessible. Learn more today!"} breadcrumb={"Cherry Payments"}>
+<div class="page-header">
+<div class="container w-container">
+<div class="page-header-content">
+<h1 class="display-1 banner-title">Cherry Payments<br /></h1></div></div>
+<div class="page-header-overlay"></div>
+<Image src={img_template_main_cover_image} alt="" widths={[800, 1280, 1920]} sizes="(max-width: 1919px) 100vw, 1920px" class="page-header-background-image" /></div>
+<div class="general-section-2 text-center">
+<div class="container-4 w-container">
+<div class="w-embed w-script">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@200..900&amp;family=Slabo+27px:wght@200..900&amp;family=Lato:wght@200..900&amp;family=Raleway:wght@200..900&amp;family=Montserrat:wght@200..900&amp;family=Oswald:wght@200..900&amp;family=Poppins:wght@200..900&amp;family=Source+Sans+Pro:wght@200..900&amp;family=PT+Sans:wght@200..900&amp;family=Open+Sans:wght@200..900&amp;display=swap" rel="stylesheet" />
+<script is:inline>
+    (function (w, d, s, o, f, js, fjs) {
+        w[o] = w[o] || function () {
+            (w[o].q = w[o].q || []).push(arguments);
+        };
+        (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
+        js.id = o;
+        js.src = f;
+        js.async = 1;
+        fjs.parentNode.insertBefore(js, fjs);
+    })(window, document, "script", "_hw", "https://files.withcherry.com/widgets/widget.js");
+    _hw("init", {
+        debug: false,
+        variables: {
+            slug: 'sandy-paws-animal-hospital-fl',
+            name: 'Sandy Paws Animal Hospital',
+            images: [36],
+            customLogo: 'https://www.sandypawsanimalhospital.com/logo-color.svg',  // poné el logo si querés
+            defaultPurchaseAmount: 750,
+            customImage: '',
+            imageCategory: 'veterinary',
+            language: 'en',
+        },
+        styles: {
+            primaryColor: '#790303',
+            secondaryColor: '#a7c8cd10',
+            fontFamily: 'Poppins',
+            headerFontFamily: 'Poppins',
+        }
+    }, ['hero','calculator','howitworks','faq']);
+</script>
+<div id="all"></div>
+<div id="hero"></div>
+<div id="calculator"></div>
+<div id="howitworks"></div>
+<div id="testimony"></div>
+<div id="faq"></div>
+</div></div></div>
+</BaseLayout>

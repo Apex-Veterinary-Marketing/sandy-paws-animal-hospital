@@ -32,10 +32,10 @@ const faqs = await Promise.all(service.data.faqs.map(async (f) => ({ ...f, answe
 const categoryIds = service.data.serviceCategory.map((ref) => ref.id);
 // w-node ids of the four rows: [image, content] for each, as on the live template.
 const ROW_NODES = [
-  ["w-node-_8ff68652-8737-2f36-8d6e-bfc710687723-4fb4ee99", "w-node-_190c7680-0ba0-cf8a-5c0e-448d64bd7108-4fb4ee99"],
-  ["w-node-_22a43722-3c45-a073-3989-d54ebece8c83-4fb4ee99", "w-node-_22a43722-3c45-a073-3989-d54ebece8c85-4fb4ee99"],
-  ["w-node-cadc2123-cd45-cb7f-95f8-841f65f671de-4fb4ee99", "w-node-cadc2123-cd45-cb7f-95f8-841f65f671e0-4fb4ee99"],
-  ["w-node-_51833d8b-bd22-731f-c5ee-22d4fb00253a-4fb4ee99", "w-node-_51833d8b-bd22-731f-c5ee-22d4fb002538-4fb4ee99"],
+  ["w-node-_8ff68652-8737-2f36-8d6e-bfc710687723-59792dab", "w-node-_190c7680-0ba0-cf8a-5c0e-448d64bd7108-59792dab"],
+  ["w-node-_22a43722-3c45-a073-3989-d54ebece8c83-59792dab", "w-node-_22a43722-3c45-a073-3989-d54ebece8c85-59792dab"],
+  ["w-node-cadc2123-cd45-cb7f-95f8-841f65f671de-59792dab", "w-node-cadc2123-cd45-cb7f-95f8-841f65f671e0-59792dab"],
+  ["w-node-_51833d8b-bd22-731f-c5ee-22d4fb00253a-59792dab", "w-node-_51833d8b-bd22-731f-c5ee-22d4fb002538-59792dab"],
 ];
 
 const categories = await Promise.all(categoryIds.map((id) => getServiceCategoryBySlug(id)));

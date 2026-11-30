@@ -1,0 +1,83 @@
+---
+// Search — the live Webflow search page's bare markup (no header or footer),
+// same ?query= parameter. Webflow's search engine doesn't come with the site, so
+// this page carries a small index built at build time (main pages, services,
+// posts, doctors, staff) and filters it in the browser.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAllServices } from "../lib/data/services";
+import { getAllPosts, postHref } from "../lib/data/blog";
+import { getAllDoctors } from "../lib/data/doctors";
+import { getAllStaff } from "../lib/data/staff";
+import { stripHtml } from "../lib/utils/stripHtml";
+
+const clip = (s = "", n = 400) => stripHtml(s).replace(/\s+/g, " ").trim().slice(0, n);
+const pages = [
+  ["Our Team", "/meet-the-team", "Meet Dr. Michelle Sands and the Sandy Paws Animal Hospital team in Orange Park, FL."],
+  ["Veterinary Services", "/services", "Every service we offer."],
+  ["Frequently Asked Questions", "/faq", "Common questions about our clinic and care."],
+  ["Online Forms", "/online-forms", "Forms to fill in before your visit."],
+  ["New Client Form", "/new-client-form", "Register as a new client."],
+  ["Appointment Request", "/appointment-request", "Request an appointment online."],
+  ["General Information Request", "/general-information-request", "Contact us, hours, phone and location."],
+  ["Clinic Photos", "/photo-gallery", "Photos of our hospital."],
+  ["Cherry Payment Plans", "/financing-payment-plans", "Financing and payment plans for veterinary care."],
+  ["Contact Us", "/contact-us", "Contact Sandy Paws Animal Hospital."],
+  ["Blog", "/blog", "Pet health news and tips."],
+].map(([title, url, text]) => ({ title, url, text }));
+const index = [
+  ...pages,
+  ...(await getAllServices()).map((s) => ({ title: s.data.name, url: `/services/${s.id}`, text: clip(s.data.metaDescription || s.data.contentBlocks[0]?.body) })),
+  ...(await getAllPosts()).map((p) => ({ title: p.data.name, url: postHref(p), text: clip(p.data.postSummary || p.data.metaDescription) })),
+  ...(await getAllDoctors()).map((d) => ({ title: d.data.name, url: `/doctors/${d.id}`, text: clip(d.data.bioShort) })),
+  ...(await getAllStaff()).map((s) => ({ title: s.data.name, url: `/staff/${s.id}`, text: clip(`${s.data.position ?? ""} ${s.data.bio ?? ""}`) })),
+];
+---
+
+<BaseLayout title="Search Results" titleTemplate="full" noindex bare breadcrumb={false}>
+  <div class="w-container">
+    <h1>Search results</h1>
+    <form action="/search" class="w-form" role="search">
+      <label for="search">Search</label>
+      <input class="w-input" maxlength="256" name="query" placeholder="Search…" type="search" id="search" required />
+      <input type="submit" class="w-button" value="Search" />
+    </form>
+    <div data-search-results aria-live="polite">
+      <div>No matching results.</div>
+    </div>
+  </div>
+  <script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+</BaseLayout>
+
+<style>
+  .search-result { margin-block-end: var(--space-lg); }
+  .search-result a { color: var(--main); font-weight: 600; }
+  .search-result p { margin: var(--space-2xs) 0 0; }
+</style>
+
+<script>
+  type Entry = { title: string; url: string; text: string };
+  const index: Entry[] = JSON.parse(document.getElementById("search-index")!.textContent || "[]");
+  const input = document.querySelector<HTMLInputElement>("#search")!;
+  const out = document.querySelector<HTMLElement>("[data-search-results]")!;
+  const query = new URLSearchParams(location.search).get("query")?.trim() ?? "";
+  input.value = query;
+  if (query) {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = index.filter((e) => terms.every((t) => `${e.title} ${e.text}`.toLowerCase().includes(t)));
+    out.replaceChildren(
+      ...(hits.length
+        ? hits.map((h) => {
+            const item = document.createElement("div");
+            item.className = "search-result";
+            const a = document.createElement("a");
+            a.href = h.url;
+            a.textContent = h.title;
+            const p = document.createElement("p");
+            p.textContent = h.text.length > 200 ? `${h.text.slice(0, 200)}…` : h.text;
+            item.append(a, p);
+            return item;
+          })
+        : [Object.assign(document.createElement("div"), { textContent: "No matching results." })])
+    );
+  }
+</script>

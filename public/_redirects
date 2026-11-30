@@ -14,3 +14,6 @@
 /practice-social-links/google/                     /                                                  301
 /practice-social-links/instagram                   /                                                  301
 /practice-social-links/instagram/                  /                                                  301
+# Added by skeleton-launch-prep 2026-11-30 (old Webflow URLs)
+/register /new-client-form/ 301
+/register/ /new-client-form/ 301

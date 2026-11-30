@@ -1,3 +1,16 @@
 # 301 redirects served by Cloudflare Workers static assets. astro.config.mjs also turns each rule
 # into a meta-refresh page for hosts that ignore this file.
 # Filled at launch prep (Webflow 301 export + sitemap gaps).
+# Webflow utility/CMS template pages listed in the live sitemap that are not real pages.
+/template/basic-setup                              /                                                  301
+/template/basic-setup/                             /                                                  301
+/template/style-guide                              /                                                  301
+/template/style-guide/                             /                                                  301
+/practice-information/sandy-paws-animal-hospital   /                                                  301
+/practice-information/sandy-paws-animal-hospital/  /                                                  301
+/practice-social-links/facebook                    /                                                  301
+/practice-social-links/facebook/                   /                                                  301
+/practice-social-links/google                      /                                                  301
+/practice-social-links/google/                     /                                                  301
+/practice-social-links/instagram                   /                                                  301
+/practice-social-links/instagram/                  /                                                  301

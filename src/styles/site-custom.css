@@ -72,3 +72,15 @@ body .uwy.userway_p1 .userway_buttons_wrapper {
 .page-header-content h2.display-1,
 h2.service-link-heading,
 h2.staff-name { line-height: 1; }
+
+/* Phones (Armando QA item 13): the bottom callbar is 81px tall, and on live the Cherry "Pay over
+   time" pill covered its Contact Us link while the UserWay button sat on the bar. Both now float
+   above the bar: the Cherry pill 10px above it, the UserWay button above the pill. */
+@media only screen and (max-width: 767px) {
+  [class*="floatingEstimator-floatingContainer"] {
+    bottom: 91px !important;
+  }
+  body .uwy.userway_p1 .userway_buttons_wrapper {
+    bottom: 133px !important;
+  }
+}

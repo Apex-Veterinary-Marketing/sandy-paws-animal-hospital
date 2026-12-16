@@ -119,7 +119,7 @@ export const siteInfo: SiteInfo = {
   googleRating: 4.8, // the floating pill's static fallback on live
   googleWidgetId: "ChIJLdLowQDH5YgRAezhC1PUiBc",
   cityState: "Orange Park, FL",
-  url: "https://www.sandypawsanimalhospital.com", // live apex redirects to www
+  url: "https://sandypawsanimalhospital.com", // live apex redirects to www
   logoWhite: "/logo-white.svg",
   logoColor: "/logo-color.svg",
   gtmId: "GTM-M34NMR8L",
